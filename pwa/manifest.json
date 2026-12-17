@@ -1,7 +1,7 @@
 {
   "name": "Orthodox Horologion",
   "short_name": "Horologion",
-  "description": "Offline Orthodox Daily Hours, Full 150-Psalm KJV/LXX Psalter, and Old Calendar Octoechos",
+  "description": "Offline Orthodox Daily Hours, Brenton Septuagint Psalter, and KJV daily readings",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8f4eb",

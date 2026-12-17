@@ -997,6 +997,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .main { margin: 0 !important; padding: 0 !important; }
   .reader { max-width: 100% !important; }
 }
+.office { border-top: 1px solid var(--border); padding: 12px 0; overflow-wrap: anywhere; }
+.office summary { font-weight: 600; color: var(--rubric); cursor: pointer; padding: 6px 0; }
+.hymn-credit { display: block; font: 12px/1.5 var(--font-sans); margin-top: 8px; text-align: end; opacity: .8; }
+#fixedDay { width: 100%; margin-top: 8px; }
+#fixedText { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -1053,7 +1058,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
         <span class="nav-time">1–20</span>
       </button>
       <button class="nav-item" data-view="commemorations">
-        <span>Saints &amp; Troparia</span>
+        <span>Menaion &amp; Saints</span>
         <span class="nav-time">Octoechos</span>
       </button>
     </div>
@@ -1160,6 +1165,19 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 <script src="julian.js"></script>
 <script src="passages.js"></script>
 <script src="verses.js"></script>
+<script src="menaion.js"></script>
+<script src="menaion/01.js"></script>
+<script src="menaion/02.js"></script>
+<script src="menaion/03.js"></script>
+<script src="menaion/04.js"></script>
+<script src="menaion/05.js"></script>
+<script src="menaion/06.js"></script>
+<script src="menaion/07.js"></script>
+<script src="menaion/08.js"></script>
+<script src="menaion/09.js"></script>
+<script src="menaion/10.js"></script>
+<script src="menaion/11.js"></script>
+<script src="menaion/12.js"></script>
 <script src="cycle.js"></script>
 <script>
 function getLxxPsalm(n) {
@@ -1287,57 +1305,6 @@ function hourIdFromClock(h) {
 }
 
 // Fixed Old Calendar / Liturgical Commemorations (key: "M-D" in liturgical calendar)
-const FIXED_COMMEMORATIONS = {
-  "1-1":  ["The Circumcision of our Lord Jesus Christ", "St. Basil the Great, Archbishop of Caesarea"],
-  "1-6":  ["The Holy Theophany of our Lord and Savior Jesus Christ"],
-  "1-7":  ["Synaxis of the Holy Prophet, Forerunner, and Baptist John"],
-  "1-17": ["Our Venerable and God-bearing Father Anthony the Great"],
-  "1-18": ["Ss. Athanasius and Cyril, Archbishops of Alexandria"],
-  "1-25": ["St. Gregory the Theologian, Archbishop of Constantinople"],
-  "1-27": ["Translation of the Relics of St. John Chrysostom"],
-  "1-30": ["The Three Holy Hierarchs: Basil the Great, Gregory the Theologian, and John Chrysostom"],
-  "2-2":  ["The Meeting of our Lord and Savior Jesus Christ in the Temple"],
-  "2-24": ["First and Second Finding of the Precious Head of St. John the Baptist"],
-  "3-9":  ["The Holy Forty Martyrs of Sebaste"],
-  "3-25": ["The Annunciation of our Most Holy Lady, the Theotokos"],
-  "4-23": ["The Holy Great-Martyr, Victory-Bearer, and Wonderworker George"],
-  "4-25": ["The Holy Apostle and Evangelist Mark"],
-  "5-8":  ["The Holy Apostle and Evangelist John the Theologian"],
-  "5-9":  ["Translation of the Relics of St. Nicholas the Wonderworker"],
-  "5-21": ["The Holy Equal-to-the-Apostles Emperor Constantine and Empress Helen"],
-  "6-24": ["The Nativity of the Holy Prophet, Forerunner, and Baptist John"],
-  "6-29": ["The Holy, Glorious, and All-Praised Leaders of the Apostles, Peter and Paul"],
-  "6-30": ["Synaxis of the Twelve Holy Apostles"],
-  "7-20": ["The Holy and Glorious Prophet Elijah (Elias)"],
-  "7-22": ["St. Mary Magdalene, Equal-to-the-Apostles"],
-  "7-27": ["The Holy Great-Martyr and Healer Panteleimon"],
-  "8-1":  ["Procession of the Honorable Wood of the Life-Giving Cross", "The Seven Maccabean Martyrs"],
-  "8-6":  ["The Holy Transfiguration of our Lord, God, and Savior Jesus Christ"],
-  "8-15": ["The Dormition of our Most Holy Lady, the Theotokos"],
-  "8-29": ["The Beheading of the Holy Prophet, Forerunner, and Baptist John"],
-  "9-1":  ["Beginning of the Indiction (Ecclesiastical New Year)", "St. Simeon the Stylite"],
-  "9-8":  ["The Nativity of our Most Holy Lady, the Theotokos"],
-  "9-14": ["The Universal Exaltation of the Precious and Life-Giving Cross"],
-  "9-26": ["The Repose of the Holy Apostle and Evangelist John the Theologian"],
-  "10-1": ["The Protection (Pokrov) of our Most Holy Lady, the Theotokos", "St. Romanos the Melodist"],
-  "10-18":["The Holy Apostle and Evangelist Luke"],
-  "10-26":["The Holy Great-Martyr Demetrius the Myrrh-Streamer"],
-  "11-8": ["Synaxis of the Archangel Michael and the Other Bodiless Powers"],
-  "11-13":["St. John Chrysostom, Archbishop of Constantinople"],
-  "11-14":["The Holy Apostle Philip (Eve of the Nativity Fast)"],
-  "11-21":["The Entry of the Most Holy Theotokos into the Temple"],
-  "11-30":["The Holy and All-Praised Apostle Andrew the First-Called"],
-  "12-4": ["The Holy Great-Martyr Barbara", "Our Venerable Father John of Damascus", "Our Holy and God-bearing Father Sabbas the Sanctified (Eve)"],
-  "12-5": ["Our Holy and God-bearing Father Sabbas the Sanctified"],
-  "12-6": ["Our Father among the Saints Nicholas the Wonderworker, Archbishop of Myra"],
-  "12-12":["St. Spyridon the Wonderworker, Bishop of Trimythous"],
-  "12-17":["The Holy Prophet Daniel and the Three Holy Youths Ananias, Azarias, and Misael"],
-  "12-20":["Forefeast of the Nativity", "Hieromartyr Ignatius the God-Bearer"],
-  "12-25":["The Nativity according to the Flesh of our Lord, God, and Savior Jesus Christ"],
-  "12-26":["Synaxis of the Most Holy Theotokos"],
-  "12-27":["The Holy Protomartyr and Archdeacon Stephen"]
-};
-
 const WEEKDAY_COMMEMORATIONS = [
   "The Resurrection of our Lord and Savior Jesus Christ",
   "The Holy Bodiless Powers of Heaven (Angels)",
@@ -1425,8 +1392,7 @@ function computeLiturgicalInfo(dateObj, calMode) {
 
   // Commemorations
   const key = `${litDate.month}-${litDate.day}`;
-  const fixed = FIXED_COMMEMORATIONS[key] || [];
-  const commems = fixed.length ? fixed : [WEEKDAY_COMMEMORATIONS[dow]];
+  const commems = [MENAION[key][0][0]];
 
   const primaryDateStr = calMode === "OLD"
     ? `${WEEKDAYS[dow]}, ${MONTHS[jul.month - 1]} ${ordinal(jul.day)} ${byzYear}, ${formatTime12(hr, mn)}`
@@ -1762,6 +1728,7 @@ function buildServiceSections(hourId, info, style) {
       html: `<p class="prayer-p centered">God is the Lord and hath appeared unto us. Blessed is He that cometh in the Name of the Lord. ${renderRubric("(Four times)", true)}</p>
         ${properHymn(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.troparionTitle)}</div><p class="hymn-text">${esc(dayH.troparion)}</p></div>
+        ${fixedKontakia(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.kontakionTitle)}</div><p class="hymn-text">${esc(dayH.kontakion)}</p></div>`
     });
     const mKaths = info.kathismata.matins;
@@ -1803,6 +1770,7 @@ function buildServiceSections(hourId, info, style) {
         <div class="hymn-card"><div class="hymn-title">Theotokion of the First Hour</div><p class="hymn-text">What shall we call thee, O full of grace? Heaven, for thou hast made the Sun of Righteousness to dawn forth? Paradise, for thou hast brought forth the flower of incorruption? Virgin, for thou hast remained undefiled? Pure Mother, for thou hast held in thy holy embrace a Son, Who is the God of all? Entreat Him to save our souls.</p></div>
         <p class="prayer-p">Order my steps according to Thy word, and let no iniquity have dominion over me. Deliver me from the false accusation of men, and I will keep Thy commandments. Make Thy face to shine upon Thy servant, and teach me Thy statutes. Let my mouth be filled with Thy praise, O Lord, that I may hymn Thy glory and Thy majesty all the day long.</p>
         ${renderTrisagionBlock()}
+        ${fixedKontakia(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.kontakionTitle)}</div><p class="hymn-text">${esc(dayH.kontakion)}</p></div>
       `
     });
@@ -1824,6 +1792,7 @@ function buildServiceSections(hourId, info, style) {
         <div class="hymn-card"><div class="hymn-title">Theotokion of the Third Hour</div><p class="hymn-text">O Theotokos, thou art the true vine who hast budded forth for us the Fruit of Life. Thee do we implore: intercede, O Lady, with the holy Apostles, that mercy may be granted unto our souls.</p></div>
         <p class="prayer-p">Blessed is the Lord God, blessed is the Lord day by day; the God of our salvation shall prosper our way. Our God is the God of salvation.</p>
         ${renderTrisagionBlock()}
+        ${fixedKontakia(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.kontakionTitle)}</div><p class="hymn-text">${esc(dayH.kontakion)}</p></div>
       `
     });
@@ -1844,6 +1813,7 @@ function buildServiceSections(hourId, info, style) {
         <div class="hymn-card"><div class="hymn-title">Theotokion of the Sixth Hour</div><p class="hymn-text">Since we have no boldness because of our many sins, do thou entreat Him Who was born of thee, O Virgin Theotokos; for the prayer of a Mother availeth much to the favor of the Master. Despise not the supplications of sinners, O all-pure one, for He Who deigned to suffer for our sakes is merciful and strong to save.</p></div>
         <p class="prayer-p">Let Thy compassions speedily go before us, O Lord, for we are become exceeding poor. Help us, O God our Savior, for the glory of Thy Name; O Lord, deliver us and be gracious unto our sins for Thy Name's sake.</p>
         ${renderTrisagionBlock()}
+        ${fixedKontakia(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.kontakionTitle)}</div><p class="hymn-text">${esc(dayH.kontakion)}</p></div>
       `
     });
@@ -1864,6 +1834,7 @@ function buildServiceSections(hourId, info, style) {
         <div class="hymn-card"><div class="hymn-title">Theotokion of the Ninth Hour</div><p class="hymn-text">O Good One, Who for our sake wast born of a Virgin, and didst endure crucifixion, despoiling death by death, and as God didst show forth the Resurrection: despise not those whom Thou hast fashioned with Thine own hand; show forth Thy love for mankind, O Merciful One; accept the Theotokos who bore Thee and who intercedeth for us, and save, O our Savior, a despairing people.</p></div>
         <p class="prayer-p">Deliver us not up utterly, for Thy Name's sake, neither disannul Thou Thy covenant, and cause not Thy mercy to depart from us, for the sake of Abraham Thy beloved, and for the sake of Isaac Thy servant, and Israel Thy holy one.</p>
         ${renderTrisagionBlock()}
+        ${fixedKontakia(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.kontakionTitle)}</div><p class="hymn-text">${esc(dayH.kontakion)}</p></div>
       `
     });
@@ -1917,6 +1888,7 @@ function buildServiceSections(hourId, info, style) {
       html: renderTrisagionBlock() + `
         ${properHymn(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.troparionTitle)}</div><p class="hymn-text">${esc(dayH.troparion)}</p></div>
+        ${fixedKontakia(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.kontakionTitle)}</div><p class="hymn-text">${esc(dayH.kontakion)}</p></div>
         <p class="prayer-p">More honorable than the Cherubim, and more glorious beyond compare than the Seraphim: without defilement thou gavest birth to God the Word; true Theotokos, we magnify thee.</p>
       ` + renderDismissal()
@@ -2142,11 +2114,11 @@ function renderAll() {
     const stich = OCTOECHOS_VESPERS_STICHERA[tNum];
 
     tocSection.style.display = "none";
-    reader.innerHTML = renderHeader("Commemorations & Octoechos", info, true) + `
+    reader.innerHTML = renderHeader("Menaion & Octoechos", info, false) + `
       <div class="liturgy-body">
+        ${menaionPanel(info)}
         <div class="section-heading">Daily Commemoration (${WEEKDAYS[info.dow]})</div>
         <p class="prayer-p centered"><strong>${esc(info.weekdayCommem)}</strong></p>
-        ${properHymn(info)}
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.troparionTitle)}</div><p class="hymn-text">${esc(dayH.troparion)}</p></div>
         <div class="hymn-card"><div class="hymn-title">${esc(dayH.kontakionTitle)}</div><p class="hymn-text">${esc(dayH.kontakion)}</p></div>
 
@@ -2164,6 +2136,9 @@ function renderAll() {
         Liturgical calendar, Pascha cycle, and 8-Tone Octoechos calculated locally in your browser. Zero network access required.
       </div>
     `;
+    document.getElementById("fixedDay").onchange = event => {
+      document.getElementById("fixedText").innerHTML = menaionPage(event.target.value);
+    };
     document.querySelectorAll("#toneTabs .tone-tab").forEach(btn => {
       btn.onclick = () => {
         state.selectedToneTab = Number(btn.dataset.t);
@@ -2205,7 +2180,7 @@ function renderAll() {
     </nav>
     <div class="footer-note">
       Pray without ceasing.<br>
-      Orthodox Horologion 1.1.0 · Brenton Septuagint Psalter &amp; traditional English Horologion prayers.
+      Orthodox Horologion 1.2.0 · Brenton Septuagint Psalter &amp; traditional English Horologion prayers.
     </div>`;
 
   document.getElementById("prevHourBtn").onclick = () => {

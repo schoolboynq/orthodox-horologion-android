@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Horologion</string>
+    <string name="reopen_book">The reader closed. Tap to reopen the book.</string>
 </resources>

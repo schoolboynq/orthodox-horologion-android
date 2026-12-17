@@ -3,11 +3,13 @@ package io.horologion.offline
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.WindowManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Button
 import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -20,6 +22,7 @@ import androidx.webkit.WebViewAssetLoader
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private var rendererLost = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,6 +73,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.webViewClient = object : WebViewClient() {
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                // Never reuse a dead renderer or retry repeatedly under memory pressure.
+                rendererLost = true
+                readerFrame.removeView(view)
+                view.destroy()
+                readerFrame.addView(Button(this@MainActivity).apply {
+                    setText(R.string.reopen_book)
+                    setOnClickListener { recreate() }
+                })
+                return true
+            }
+
             override fun shouldInterceptRequest(
                 view: WebView,
                 request: WebResourceRequest
@@ -78,15 +93,17 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        if (savedInstanceState == null) {
+        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
-        } else {
-            webView.restoreState(savedInstanceState)
         }
 
         // Handle Android Back gesture: close open modals/drawer first
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (rendererLost) {
+                    finish()
+                    return
+                }
                 webView.evaluateJavascript(
                     """
                     (function() {
@@ -110,6 +127,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        webView.saveState(outState)
+        if (!rendererLost) webView.saveState(outState)
     }
 }

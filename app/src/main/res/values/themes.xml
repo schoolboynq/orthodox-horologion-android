@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Horologion" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">#F8F4EB</item>
+        <item name="android:statusBarColor">#702136</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

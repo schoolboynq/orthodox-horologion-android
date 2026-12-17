@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#9d783b" width="240" height="62" viewBox="0 0 240 62" fill="none">
+    <defs>
+      <g id="vine">
+        <path d="M4 31H85M20 31C38 31 46 14 61 21S76 42 87 33M34 31C50 31 58 43 72 39" stroke="currentColor" stroke-width=".9"/>
+        <path fill="currentColor" d="M0 31L4 28L8 31L4 34ZM24 30Q16 30 10 23Q22 21 24 30ZM46 31Q38 41 28 40Q34 31 46 31ZM57 20Q46 20 41 11Q53 10 57 20ZM69 27Q72 14 82 16Q79 25 69 27ZM69 39Q75 48 85 46Q79 38 69 39Z"/>
+        <path fill="#85233a" d="M53 31L57 27L61 31L57 35ZM82 31L86 28L90 31L86 34Z"/>
+        <circle cx="33" cy="20" r="1.6" fill="#85233a"/><circle cx="57" cy="43.5" r="1.6" fill="#85233a"/>
+      </g>
+    </defs>
+    <use href="#vine"/><use href="#vine" transform="translate(240) scale(-1 1)"/>
+    <circle cx="120" cy="31" r="28" stroke="currentColor" stroke-width="1"/>
+    <circle cx="120" cy="31" r="25" fill="#702136" stroke="#efd295" stroke-width="1.6"/>
+    <path d="M120 12V50M112 20H128M106 28H134M111 42L129 36" stroke="#efd295" stroke-width="3.1" stroke-linecap="square"/>
+    <path fill="#efd295" d="M105 34l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM135 18l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
+  </svg>

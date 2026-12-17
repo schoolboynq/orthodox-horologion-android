@@ -1,0 +1,25 @@
+# Local builds and tools
+.gradle/
+.kotlin/
+build/
+local.properties
+gradle/verification-metadata.xml
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing and distribution stay outside the source tree
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.dpapi
+*.apk
+*.aab
+*.idsig
+keystore.properties
+.env
+.env.*
+dist/

@@ -58,6 +58,17 @@ for (let k=1;k<=20;k++) {
 }
 const info = computeLiturgicalInfo(new Date(2026,11,19),"OLD");
 assert(properHymn(info).includes("Nicholas"));
+assert.equal(Object.keys(MENAION).length,366);
+for (const [day, [title, hymns]] of Object.entries(MENAION)) {
+  assert(title[0] && hymns.some(isDismissal),day);
+  assert(hymns.every(([key,tone,text,author]) =>
+    OFFICES[key.split(".")[0]] && text.trim() && TRANSLATORS[author] &&
+    (tone===null || tone>=1 && tone<=8)),day);
+  const html=menaionPage(day);
+  assert(!/undefined|For media only/.test(html) && !html.includes("[missing]"),day);
+  assert.equal(html.split("<article ").length-1,hymns.length,day);
+}
+assert(menaionPage("2-29").includes("Cassian"));
 assert(properHymn(computeLiturgicalInfo(new Date(2026,11,6),"NEW")).includes("Nicholas"));
 for (const h of HOURS) {
   const sections = buildServiceSections(h.id,info,"LINED");

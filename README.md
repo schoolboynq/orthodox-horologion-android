@@ -3,11 +3,11 @@
   <h1>Orthodox Horologion</h1>
   <p><em>The daily Hours and the Psalter, gathered in a pocket prayer book.</em></p>
   <p>
-    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.0/Orthodox-Horologion-1.0.0.apk"><strong>Download the signed Android APK</strong></a>
+    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.1/Orthodox-Horologion-1.0.1.apk"><strong>Download the signed Android APK</strong></a>
     &nbsp; · &nbsp;
     <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases">Releases</a>
     &nbsp; · &nbsp;
-    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.0/Orthodox-Horologion-1.0.0.apk.sha256">SHA-256</a>
+    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.1/Orthodox-Horologion-1.0.1.apk.sha256">SHA-256</a>
   </p>
   <p>Android 7.0 and up &nbsp; · &nbsp; Offline reading &nbsp; · &nbsp; No account</p>
 </div>
@@ -31,7 +31,7 @@ The app opens at the Hour appointed for the time on your device. Use the menu to
 
 Download the APK from [Releases](https://github.com/schoolboynq/orthodox-horologion-android/releases) and open it on Android. If Android asks for permission, allow installation from the app you used to open this file. You can turn that permission off again afterward.
 
-Use the signed release for regular reading. The workflow builds a debug APK for testing with a different signing key. Android requires the original signing identity for updates.
+If you already have the signed 1.0.0 release, open the new APK and choose **Update** to keep your settings. The workflow builds a debug APK for testing with a different signing key. Android requires the original signing identity for updates.
 
 ## Build from source
 

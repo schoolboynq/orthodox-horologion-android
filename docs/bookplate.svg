@@ -8,8 +8,8 @@
       </g>
     </defs>
     <use href="#vine"/><use href="#vine" transform="translate(240) scale(-1 1)"/>
-    <circle cx="120" cy="31" r="28" stroke="currentColor" stroke-width="1"/>
-    <circle cx="120" cy="31" r="25" fill="#702136" stroke="#efd295" stroke-width="1.6"/>
+    <circle cx="120" cy="31" r="29" fill="#702136" stroke="currentColor" stroke-width="1.1"/>
+    <circle cx="120" cy="31" r="26.8" stroke="#efd295" stroke-width="1.65" stroke-linecap="round" stroke-dasharray=".12 5.142"/>
+    <circle cx="120" cy="31" r="24.7" stroke="#efd295" stroke-width="1.25"/>
     <path d="M120 12V50M112 20H128M106 28H134M111 42L129 36" stroke="#efd295" stroke-width="3.1" stroke-linecap="square"/>
-    <path fill="#efd295" d="M105 34l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM135 18l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
   </svg>

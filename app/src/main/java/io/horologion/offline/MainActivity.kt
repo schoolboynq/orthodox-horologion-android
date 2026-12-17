@@ -8,9 +8,12 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
 
@@ -25,15 +28,30 @@ class MainActivity : AppCompatActivity() {
         // Keep screen awake while praying the Hours
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        webView = WebView(this)
-        setContentView(webView)
-
-        // Respect system status/navigation bar insets
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            insets
+        // A fixed HTML toolbar is positioned against the WebView viewport.
+        // Inset the parent so the whole viewport stays clear of system UI.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val readerFrame = FrameLayout(this).apply {
+            setBackgroundResource(R.color.seal_ground)
         }
+        webView = WebView(this)
+        readerFrame.addView(webView)
+
+        val chrome = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        ViewCompat.setOnApplyWindowInsetsListener(readerFrame) { frame, insets ->
+            val safe = insets.getInsets(chrome)
+            frame.setPadding(safe.left, safe.top, safe.right, safe.bottom)
+
+            // Pass through keyboard changes, but don't charge the WebView
+            // for the same bar or cutout a second time.
+            WindowInsetsCompat.Builder(insets)
+                .setInsets(chrome, Insets.NONE)
+                .setInsetsIgnoringVisibility(chrome, Insets.NONE)
+                .setDisplayCutout(null)
+                .build()
+        }
+        setContentView(readerFrame)
+        ViewCompat.requestApplyInsets(readerFrame)
 
         // Serve bundled assets over https://appassets.androidplatform.net/ (secure, 100% offline, supports localStorage)
         val assetLoader = WebViewAssetLoader.Builder()

@@ -130,6 +130,10 @@ body {
   border-radius: 8px;
   white-space: nowrap;
 }
+/* Let the wordmark yield before controls overlap at larger text sizes. */
+.topbar-right, .topbar .icon-btn, .brand-btn svg { flex-shrink: 0; }
+.brand-btn { min-width: 0; }
+.brand-btn span { overflow: hidden; text-overflow: ellipsis; }
 .brand-btn:hover { background: var(--bg-subtle); }
 
 .icon-btn {
@@ -819,7 +823,7 @@ body.hide-rubrics .rubric-note {
     padding: 24px 16px 84px;
   }
   .hide-mobile { display: none; }
-  .date-pill { max-width: 170px; padding: 0 10px; font-size: 12px; }
+  .date-pill { max-width: none; padding: 0 10px; font-size: 12px; }
 }
 
 /* Keep the date and tone legible alongside the navigation controls. */
@@ -829,7 +833,7 @@ body.hide-rubrics .rubric-note {
   .topbar-left, .topbar-right { gap: 5px; }
   .topbar .icon-btn { width: 40px; min-width: 40px; height: 40px; padding: 0; }
   .brand-btn { gap: 4px; padding: 0 3px; height: 40px; font-size: 14px; }
-  .date-pill { flex: none; min-width: 96px; height: 42px; justify-content: center; padding: 0 9px; }
+  .date-pill { flex: none; min-width: 96px; min-height: 42px; height: auto; justify-content: center; padding: 1px 7px; }
   .date-pill .dot { display: none; }
   #datePillText { text-align: center; line-height: 1.25; }
   #datePillTone { display: block; color: var(--rubric); }
@@ -838,6 +842,12 @@ body.hide-rubrics .rubric-note {
 @media screen and (max-width: 379px) {
   .brand-btn { justify-content: center; min-width: 35px; }
   .brand-btn span { display: none; }
+}
+@media screen and (max-width: 339px) {
+  .topbar { padding-inline: 3px; gap: 2px; }
+  .topbar-left, .topbar-right { gap: 2px; }
+  .topbar .date-pill { padding-inline: 3px; }
+  .topbar .icon-btn { width: 36px; min-width: 36px; }
 }
 
 /* The bookplate and chapter ornaments use the same palette as the seal. */
@@ -2049,10 +2059,10 @@ function renderHeader(title, info, showCommem = true) {
       </g>
     </defs>
     <use href="#vine"/><use href="#vine" transform="translate(240) scale(-1 1)"/>
-    <circle cx="120" cy="31" r="28" stroke="currentColor" stroke-width="1"/>
-    <circle cx="120" cy="31" r="25" fill="var(--seal)" stroke="var(--gilt)" stroke-width="1.6"/>
+    <circle cx="120" cy="31" r="29" fill="var(--seal)" stroke="currentColor" stroke-width="1.1"/>
+    <circle cx="120" cy="31" r="26.8" stroke="var(--gilt)" stroke-width="1.65" stroke-linecap="round" stroke-dasharray=".12 5.142"/>
+    <circle cx="120" cy="31" r="24.7" stroke="var(--gilt)" stroke-width="1.25"/>
     <path d="M120 12V50M112 20H128M106 28H134M111 42L129 36" stroke="var(--gilt)" stroke-width="3.1" stroke-linecap="square"/>
-    <path fill="var(--gilt)" d="M105 34l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM135 18l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
   </svg>`;
   const [heading, subheading] = title.split(": ", 2);
   return `

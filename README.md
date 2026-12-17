@@ -3,11 +3,11 @@
   <h1>Orthodox Horologion</h1>
   <p><em>The daily Hours and the Psalter, gathered in a pocket prayer book.</em></p>
   <p>
-    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.1/Orthodox-Horologion-1.0.1.apk"><strong>Download the signed Android APK (1.0.1)</strong></a>
+    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.2.0/Orthodox-Horologion-1.2.0.apk"><strong>Download the signed Android APK (1.2.0)</strong></a>
     &nbsp; · &nbsp;
     <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases">Releases</a>
     &nbsp; · &nbsp;
-    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.1/Orthodox-Horologion-1.0.1.apk.sha256">SHA-256</a>
+    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.2.0/Orthodox-Horologion-1.2.0.apk.sha256">SHA-256</a>
   </p>
   <p>Android 7.0 and up &nbsp; · &nbsp; Offline reading &nbsp; · &nbsp; No account</p>
 </div>

@@ -15,6 +15,15 @@ assert.equal(web.slice(web.indexOf('<script src=')), android.slice(android.index
 const logic = web.split('<script>').pop().split('const STORAGE_KEY')[0];
 vm.runInNewContext([...scripts,logic,`
 const state = {style:"LINED"};
+assert.equal(computeLiturgicalInfo(new Date(2026,8,13),"OLD").byzYear, 7534);
+assert.equal(computeLiturgicalInfo(new Date(2026,8,14),"OLD").byzYear, 7535);
+assert.equal(computeLiturgicalInfo(new Date(2027,0,14),"OLD").byzYear, 7535);
+assert.equal(new Set(CITATIONS).size, CITATIONS.length);
+for (const citation of CITATIONS) {
+  assert(PASSAGES[citation]?.length, citation);
+  for (const ref of PASSAGES[citation]) assert(VERSES[ref]?.trim(), ref);
+}
+for (const psalm of PSALMS_LXX.slice(1)) assert(psalm.length && psalm.every(v => v.trim()));
 for (const [calendar, dates] of [["OLD", JULIAN_DAYS], ["NEW", DAYS]]) {
   state.calendar = calendar;
   let count = 0;
@@ -22,6 +31,9 @@ for (const [calendar, dates] of [["OLD", JULIAN_DAYS], ["NEW", DAYS]]) {
     const info = computeLiturgicalInfo(d, calendar);
     const key = [info.gy, String(info.gm).padStart(2,"0"), String(info.gd).padStart(2,"0")].join("-");
     assert(dates[key]?.length, key);
+    assert(dates[key].every(([kind,id]) =>
+      ["E","G","MG","OT","E+","G+"].includes(kind) && CITATIONS[id]), key);
+    assert(!info.season.includes("undefined"), key);
     const md = info.litDate.month + "-" + info.litDate.day;
     const refs = dates[key].map(([,id]) => CITATIONS[id]);
     if (md === "12-25") assert(refs.includes("Matthew 2:1-12"), key);

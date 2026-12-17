@@ -3,7 +3,7 @@
   <h1>Orthodox Horologion</h1>
   <p><em>The daily Hours and the Psalter, gathered in a pocket prayer book.</em></p>
   <p>
-    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.1/Orthodox-Horologion-1.0.1.apk"><strong>Download the signed Android APK</strong></a>
+    <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases/download/v1.0.1/Orthodox-Horologion-1.0.1.apk"><strong>Download the signed Android APK (1.0.1)</strong></a>
     &nbsp; · &nbsp;
     <a href="https://github.com/schoolboynq/orthodox-horologion-android/releases">Releases</a>
     &nbsp; · &nbsp;
@@ -48,7 +48,7 @@ On Windows use `gradlew.bat`. Find the test APK at `app/build/outputs/apk/debug/
 
 The app uses package `io.horologion.offline`. Its native shell is in [MainActivity.kt](app/src/main/java/io/horologion/offline/MainActivity.kt) and the bundled reader is in [index.html](app/src/main/assets/index.html). The [web edition](pwa/) can be served from an HTTPS static host. It caches its own files after the first visit.
 
-## Calendar coverage in this source revision
+## Version 1.1.0 · Android version code 3
 
 The existing signed download predates these changes. The bundled data uses the local civil date as its key. Changing calendars switches the reading table and fixed feasts. No server, clock synchronization or separate Bible download is required.
 

@@ -1,4 +1,4 @@
-const CACHE = 'horologion-offline-v4';
+const CACHE = 'horologion-offline-1.1.0';
 const ASSETS = ['./', './index.html', './psalms.js', './days.js', './julian.js', './passages.js', './verses.js', './cycle.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

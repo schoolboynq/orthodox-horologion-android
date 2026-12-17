@@ -1368,7 +1368,8 @@ function computeLiturgicalInfo(dateObj, calMode) {
 
   // Active calendar date for fixed feasts
   const litDate = calMode === "OLD" ? jul : { year: gy, month: gm, day: gd };
-  const byzYear = jul.year + 5508;
+  // The Byzantine year begins on September 1 of the displayed Julian date.
+  const byzYear = jul.year + (jul.month >= 9 ? 5509 : 5508);
 
   // Pascha for current year (and previous year if before Pascha)
   let paschaThis = orthodoxPaschaJdn(gy);
@@ -2211,7 +2212,7 @@ function renderAll() {
     </nav>
     <div class="footer-note">
       Pray without ceasing.<br>
-      Self-contained Offline Orthodox Horologion · Brenton Septuagint Psalter &amp; traditional English Horologion prayers.
+      Orthodox Horologion 1.1.0 · Brenton Septuagint Psalter &amp; traditional English Horologion prayers.
     </div>`;
 
   document.getElementById("prevHourBtn").onclick = () => {
@@ -2326,7 +2327,10 @@ document.getElementById("nextDayBtn").onclick = () => {
 
 document.getElementById("syncNowBtn").onclick = () => {
   state.dateTime = new Date();
+  state.selectedKathisma = null;
+  state.selectedToneTab = null;
   syncDateInputs();
+  renderAll();
   showToast("Reset to current local time");
 };
 

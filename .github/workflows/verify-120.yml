@@ -1,0 +1,33 @@
+name: Verify Android 1.2.0
+on:
+  push:
+    branches: [verify/android-1.2.0-84ad601]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 84ad601929cfa0253b2a965911de0ae0a30044c7
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          git rev-parse HEAD
+          node tests/reader.cjs
+          ./gradlew --no-daemon clean assembleDebug assembleRelease lintRelease
+          cat app/build/reports/lint-results-release.txt
+          sha256sum app/build/outputs/apk/release/app-release-unsigned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-84ad601
+          retention-days: 2
+          if-no-files-found: error
+          path: |
+            app/build/outputs/apk/release/app-release-unsigned.apk
+            app/build/reports/lint-results-release.*
